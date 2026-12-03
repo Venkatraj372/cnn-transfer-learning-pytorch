@@ -1,0 +1,135 @@
+{
+  "mlp_vs_cnn": [
+    {
+      "model": "MLP (2 hidden layers)",
+      "params": 235146,
+      "val_acc": 0.8894,
+      "test_acc": 0.8823,
+      "train_seconds": 17
+    },
+    {
+      "model": "CNN (2 conv blocks)",
+      "params": 421834,
+      "val_acc": 0.928,
+      "test_acc": 0.9257,
+      "train_seconds": 281
+    }
+  ],
+  "per_class": [
+    {
+      "class": "T-shirt/top",
+      "mlp": 0.824,
+      "cnn": 0.883
+    },
+    {
+      "class": "Trouser",
+      "mlp": 0.973,
+      "cnn": 0.989
+    },
+    {
+      "class": "Pullover",
+      "mlp": 0.801,
+      "cnn": 0.882
+    },
+    {
+      "class": "Dress",
+      "mlp": 0.91,
+      "cnn": 0.938
+    },
+    {
+      "class": "Coat",
+      "mlp": 0.806,
+      "cnn": 0.897
+    },
+    {
+      "class": "Sandal",
+      "mlp": 0.964,
+      "cnn": 0.987
+    },
+    {
+      "class": "Shirt",
+      "mlp": 0.672,
+      "cnn": 0.76
+    },
+    {
+      "class": "Sneaker",
+      "mlp": 0.968,
+      "cnn": 0.982
+    },
+    {
+      "class": "Bag",
+      "mlp": 0.981,
+      "cnn": 0.984
+    },
+    {
+      "class": "Ankle boot",
+      "mlp": 0.924,
+      "cnn": 0.955
+    }
+  ],
+  "transfer": {
+    "source_classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat"
+    ],
+    "target_classes": [
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ],
+    "results": [
+      {
+        "per_class": 10,
+        "From scratch": {
+          "mean": 0.8792,
+          "std": 0.0049
+        },
+        "Feature extraction (frozen)": {
+          "mean": 0.8853,
+          "std": 0.006
+        },
+        "Fine-tuning": {
+          "mean": 0.8851,
+          "std": 0.0068
+        }
+      },
+      {
+        "per_class": 50,
+        "From scratch": {
+          "mean": 0.9293,
+          "std": 0.0032
+        },
+        "Feature extraction (frozen)": {
+          "mean": 0.9403,
+          "std": 0.0016
+        },
+        "Fine-tuning": {
+          "mean": 0.9359,
+          "std": 0.0042
+        }
+      },
+      {
+        "per_class": 200,
+        "From scratch": {
+          "mean": 0.9528,
+          "std": 0.002
+        },
+        "Feature extraction (frozen)": {
+          "mean": 0.9553,
+          "std": 0.007
+        },
+        "Fine-tuning": {
+          "mean": 0.9578,
+          "std": 0.0026
+        }
+      }
+    ],
+    "scratch_all_data": 0.9758,
+    "target_train_pool": 27543
+  }
+}
